@@ -86,7 +86,7 @@ async def call_llm(messages: list, max_tokens: int = 3000, temperature: float = 
             "max_tokens": max_tokens,
             "temperature": temperature
         }
-        async with httpx.AsyncClient(timeout=95.0) as client:
+        async with httpx.AsyncClient(timeout=30.0) as client:
             res = await client.post(FREELLM_URL, headers=headers, json=payload)
             res.raise_for_status()
             return res.json()["choices"][0]["message"]["content"]

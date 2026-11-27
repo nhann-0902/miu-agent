@@ -125,7 +125,7 @@ async def handle_photo_message(update: Update, context: ContextTypes.DEFAULT_TYP
 async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_chat.id
     await upsert_chat_settings(chat_id)
-    used = get_storage_used_bytes()
+    used = get_dir_used_bytes(KB_SHORT_DIR)
     await update.message.reply_text(
         f"Ối giời, Đạika triệu hồi em đấy à! Em là <b>Miu</b> (Core Intelligence + 10 Skills sẵn sàng, kho 10GB đang dùng {format_bytes(used)}/10.00 GB).\n\n"
         f"• Gõ <code>/skills</code> để xem toàn bộ 10 năng lực của em.\n"

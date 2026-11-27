@@ -53,7 +53,7 @@ async def web_search_multi(query: str) -> str:
         async with httpx.AsyncClient(timeout=12.0, follow_redirects=True) as client:
             r = await client.get(rss_url, headers=headers)
             if r.status_code == 200:
-                soup = BeautifulSoup(r.text, "html.parser")
+                soup = BeautifulSoup(r.text, "xml")
                 items = soup.find_all("item")[:6]
                 if items:
                     return "\n".join(f"{i}. {it.title.get_text(strip=True) if it.title else ''} (Ngày: {it.pubdate.get_text(strip=True) if it.pubdate else ''})" for i, it in enumerate(items, 1))

@@ -26,7 +26,7 @@ async def create_report_pdf(tasks, title, filename):
     c.save()
 
 async def main():
-    conn = await asyncpg.connect(f"postgresql://miu_app:{DB_PASS}@miu-postgres:5432/miu")
+    conn = await asyncpg.connect(f"postgresql://{os.environ.get('DB_USER', 'miu_app')}:{DB_PASS}@{os.environ.get('DB_HOST', 'miu-postgres')}:5432/miu")
     today = datetime.date.today()
     
     # Lấy tasks

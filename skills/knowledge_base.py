@@ -308,7 +308,10 @@ async def retrieve_kb_context(query: str, target_file: str = None, max_chars: in
             await conn.close()
             return ""
 
-        rows = await conn.fetch("SELECT file_id, file_name, chunk_index, content, tier, category, COALESCE(folder_id, 0) AS folder_id FROM kb_chunks")
+        if matched_file_ids:
+            rows = await conn.fetch("SELECT file_id, file_name, chunk_index, content, tier, category, COALESCE(folder_id, 0) AS folder_id FROM kb_chunks WHERE file_id = ANY($1::int[])", list(matched_file_ids))
+        else:
+            rows = await conn.fetch("SELECT file_id, file_name, chunk_index, content, tier, category, COALESCE(folder_id, 0) AS folder_id FROM kb_chunks LIMIT 3000")
         await conn.close()
         if not rows:
             return ""
